@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block content %}
+<div class="pagehead"><p><a href="{{ url_for('method_list') }}">Methods</a> / Step {{ number }}</p><h1>{{ m.title }}</h1><p>{{ m.summary }}</p></div>
+<main>
+  <div class="two">
+    <div class="card"><h2>The problem</h2><p>{{ m.problem }}</p></div>
+    <div class="card"><h2>How it works</h2><p>{{ m.how }}</p></div>
+  </div>
+  <div class="card"><h2>Formula</h2><code>{{ m.formula }}</code><p><b>Watch out:</b> {{ m.tip }}</p></div>
+  <div class="card"><h2>Demo with default settings (synthetic image)</h2>
+    <div class="two">
+      <figure><img src="{{ before }}" alt="Before {{ m.title }}"><figcaption>Before this step</figcaption></figure>
+      <figure><img src="{{ after }}" alt="After {{ m.title }}"><figcaption>After this step</figcaption></figure>
+    </div>
+  </div>
+  <div class="pager">
+    {% if previous %}<a href="{{ url_for('method_detail', slug=previous.slug) }}">&larr; {{ previous.title }}</a>{% else %}<a href="{{ url_for('method_list') }}">&larr; All methods</a>{% endif %}
+    {% if following %}<a href="{{ url_for('method_detail', slug=following.slug) }}">{{ following.title }} &rarr;</a>{% else %}<a href="{{ url_for('studio') }}">Try the Studio &rarr;</a>{% endif %}
+  </div>
+</main>
+{% endblock %}

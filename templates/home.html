@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <span class="tag">AquaVision &middot; Digital Image Processing</span>
+  <h1>Restoring Clarity to<br><em>Underwater Images</em></h1>
+  <p>Improve colour, reduce haze and enhance details in underwater images, then explore each processing step.</p>
+  <a class="button" href="{{ url_for('studio') }}">Enhance an Image &rarr;</a>
+  <a class="button outline" href="{{ url_for('gallery') }}">Explore the Demo</a>
+</div>
+<main>
+  <h2 class="center">Explore the project</h2>
+  <div class="grid">
+    <a class="tile" href="{{ url_for('studio') }}"><span>01</span><h3>Studio</h3><p>Enhance your own image and compare the result.</p></a>
+    <a class="tile" href="{{ url_for('method_list') }}"><span>02</span><h3>Methods</h3><p>Learn what each processing step does.</p></a>
+    <a class="tile" href="{{ url_for('gallery') }}"><span>03</span><h3>Gallery</h3><p>Follow a demo image through the pipeline.</p></a>
+    <a class="tile" href="{{ url_for('about') }}"><span>04</span><h3>About</h3><p>See the objective, tools, datasets and limits.</p></a>
+  </div>
+  <h2 class="center">The processing pipeline</h2>
+  <div class="flow">{% for m in methods %}<a href="{{ url_for('method_detail', slug=m.slug) }}"><b>{{ loop.index }}</b> {{ m.title }}</a>{% endfor %}</div>
+</main>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>Demo Gallery</h1><p>One computer-generated image at each stage. It is not a real underwater photo. Click an image to open that method.</p></div>
+<main><div class="grid three">{% for name, image in items %}
+  {% if loop.first %}<a class="tile" href="{{ url_for('studio') }}">{% else %}<a class="tile" href="{{ url_for('method_detail', slug=methods[loop.index0 - 1].slug) }}">{% endif %}
+  <img src="{{ image }}" alt="{{ name }}"><h3>{{ name }}</h3></a>
+{% endfor %}</div></main>
+{% endblock %}

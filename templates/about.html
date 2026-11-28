@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>About the Project</h1><p>Underwater Image Enhancement and Restoration System</p></div>
+<main>
+  <div class="card" id="objective"><h2>Objective</h2><p>Correct colour distortion, reduce haze and restore clarity in underwater images.</p></div>
+  <div class="two">
+    <div class="card"><h2>Technology</h2><p>Python, Flask, OpenCV, NumPy, scikit-image, HTML, CSS and JavaScript.</p></div>
+    <div class="card"><h2>Measurements</h2><p>UCIQE and entropy need no reference. PSNR and SSIM compare with a reference image. Higher scores do not guarantee a better-looking picture.</p></div>
+  </div>
+  <div class="card"><h2>Datasets for evaluation</h2><ul>
+    <li><a href="https://li-chongyi.github.io/proj_benchmark.html" target="_blank" rel="noopener">UIEB benchmark</a></li>
+    <li><a href="https://irvlab.cs.umn.edu/resources/euvp-dataset" target="_blank" rel="noopener">EUVP dataset</a></li>
+  </ul><p>Check each dataset's usage terms.</p></div>
+  <div class="card"><h2>Limitations</h2><p>This is a classical method with no machine learning. It can amplify noise or shift colours, and handles still images only.</p></div>
+</main>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | AquaClear</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bubbles" aria-hidden="true">{% for i in range(10) %}<i></i>{% endfor %}</div>
+<nav>
+  <a class="brand" href="{{ url_for('home') }}">&#9679; AquaVision</a>
+  <div class="links">
+    {% for endpoint, label in [('home','Home'),('studio','Studio'),('method_list','Methods'),('gallery','Gallery'),('about','About')] %}
+    <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'method_list' and request.endpoint == 'method_detail') %}class="active" aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{% block content %}{% endblock %}
+<footer>
+  <p>AquaVision &middot; Digital Image Processing</p>
+  <p><a href="{{ url_for('studio') }}">Open Studio</a> &middot; <a href="{{ url_for('method_list') }}">Methods</a> &middot; <a href="{{ url_for('about') }}">About</a></p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

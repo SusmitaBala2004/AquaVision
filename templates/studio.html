@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Studio{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>Enhancement Studio</h1><p>Upload a photo, choose a preset, then fine-tune it.</p></div>
+<main class="studio">
+  <aside class="card">
+    <form id="form" data-sample="{{ url_for('sample', name='synthetic_underwater.png') }}" data-reference="{{ url_for('sample', name='synthetic_reference.png') }}">
+      <button type="button" id="demo" class="ghost">Load demo images</button>
+      <label class="drop" id="drop">
+        <input type="file" id="image" name="image" accept="image/*">
+        <span id="fileName">Click or drop an underwater image</span>
+      </label>
+      <label class="field">Reference image (optional, for PSNR and SSIM)
+        <input type="file" id="reference" name="reference" accept="image/*">
+      </label>
+      <p class="field">Quick presets</p>
+      <div class="presets">
+        <button type="button" data-preset="natural" aria-pressed="true">Natural</button>
+        <button type="button" data-preset="vivid" aria-pressed="false">Vivid</button>
+        <button type="button" data-preset="haze" aria-pressed="false">Hazy water</button>
+      </div>
+      <div id="sliders"></div>
+      <button type="submit" id="run">Enhance image</button>
+      <button type="button" id="reset" class="ghost">Reset settings</button>
+      <p id="status" role="status"></p>
+    </form>
+  </aside>
+  <section>
+    <div id="empty" class="card">Upload an image and press <b>Enhance image</b>.</div>
+    <div id="results" hidden>
+      <div class="card">
+        <h2>Before and after</h2>
+        <div class="compare">
+          <img id="after" alt="Enhanced image">
+          <img id="before" alt="Original image">
+          <div id="line"></div>
+        </div>
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Comparison position">
+        <div class="legend"><span>&larr; Original</span><span>Enhanced &rarr;</span></div>
+        <a id="download" class="button" download="enhanced.png">Download result</a>
+      </div>
+      <div class="card">
+        <h2>Quality metrics</h2>
+        <table><thead><tr><th>Metric</th><th>Original</th><th>Enhanced</th><th>Change</th></tr></thead>
+        <tbody id="metrics"></tbody></table>
+      </div>
+      <div class="card">
+        <h2>Colour histograms</h2>
+        <div class="two">
+          <figure><canvas id="histBefore" width="400" height="180"></canvas><figcaption>Original</figcaption></figure>
+          <figure><canvas id="histAfter" width="400" height="180"></canvas><figcaption>Enhanced</figcaption></figure>
+        </div>
+      </div>
+      <div class="card"><h2>Pipeline stages</h2><div id="stages" class="stages"></div></div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

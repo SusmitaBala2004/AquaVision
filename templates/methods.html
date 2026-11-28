@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Methods{% endblock %}
+{% block content %}
+<div class="pagehead"><h1>Processing Methods</h1><p>Select a step to see its explanation, formula and example.</p></div>
+<main><div class="grid three">{% for m in methods %}
+  <a class="tile" href="{{ url_for('method_detail', slug=m.slug) }}"><span>0{{ loop.index }}</span><h3>{{ m.title }}</h3><p>{{ m.summary }}</p><b>Learn more &rarr;</b></a>
+{% endfor %}</div></main>
+{% endblock %}
